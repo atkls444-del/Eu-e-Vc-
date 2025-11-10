@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz Romântico</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #ffe6f0;
+    color: #860047;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  h1 {
+    margin-bottom: 0;
+  }
+  .quiz-container {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    max-width: 450px;
+    box-shadow: 0 0 15px rgba(134, 0, 71, 0.3);
+  }
+  .question {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+  }
+  .answers button {
+    background: #ff4081;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    padding: 10px 15px;
+    margin: 5px 5px 5px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s;
+  }
+  .answers button:hover {
+    background: #d6336c;
+  }
+  .result, .pedido {
+    margin-top: 25px;
+    text-align: center;
+  }
+  .pedido button {
+    background: #860047;
+    padding: 15px 25px;
+    font-size: 1.2rem;
+    border-radius: 12px;
+  }
+  .ursinho {
+    margin-top: 25px;
+  }
+  /* Ursinho estilo simples com emoji */
+  .ursinho-emoji {
+    font-size: 5rem;
+  }
+  .feliz {
+    font-size: 1.3rem;
+    margin-top: 10px;
+    color: #e62e69;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>Quiz Romântico</h1>
+<div class="quiz-container">
+  <div id="quiz"></div>
+  <div id="pedido" class="pedido" style="display:none;">
+    <p>Você quer namorar comigo?</p>
+    <button id="btnSim">Sim 💖</button>
+    <button id="btnNao">Não 😢</button>
+  </div>
+  <div id="final" class="result"></div>
+</div>
+
+<script>
+  const quizData = [
+    { question: "Qual é sua cor favorita?", answers: ["Vermelho", "Azul", "Rosa"] },
+    { question: "Qual desses lugares você prefere?", answers: ["Praia", "Montanha", "Cinema"] },
+    { question: "Qual sabor de sorvete mais gosta?", answers: ["Morango", "Chocolate", "Baunilha"] }
+  ];
+
+  let currentQuestion = 0;
+  let quizDiv = document.getElementById('quiz');
+  let pedidoDiv = document.getElementById('pedido');
+  let finalDiv = document.getElementById('final');
+
+  function loadQuestion() {
+    if(currentQuestion >= quizData.length) {
+      quizDiv.style.display = "none";
+      pedidoDiv.style.display = "block";
+      return;
+    }
+
+    let q = quizData[currentQuestion];
+    quizDiv.innerHTML = `<div class="question">${q.question}</div><div class="answers"></div>`;
+    let answersDiv = quizDiv.querySelector('.answers');
+
+    q.answers.forEach(answer => {
+      let btn = document.createElement('button');
+      btn.innerText = answer;
+      btn.onclick = () => {
+        currentQuestion++;
+        loadQuestion();
+      };
+      answersDiv.appendChild(btn);
+    });
+  }
+
+  document.getElementById('btnSim').onclick = () => {
+    pedidoDiv.style.display = "none";
+    finalDiv.innerHTML = `
+      <div class="ursinho">
+        <div class="ursinho-emoji">🧸</div>
+        <div class="feliz">Yay! Estamos juntos! 💕</div>
+      </div>
+    `;
+  };
+
+  document.getElementById('btnNao').onclick = () => {
+    pedidoDiv.style.display = "none";
+    finalDiv.innerHTML = `<p>Ah, tudo bem... Espero que ainda possamos ser amigos! 😊</p>`;
+  };
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
